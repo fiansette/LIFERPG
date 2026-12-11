@@ -1,0 +1,20 @@
+# Exports et configuration privée
+*.json
+!manifest.json
+*.jsonl
+*.csv
+*.bak
+*.dump
+*.sqlite*
+*.log
+.env*
+*.pem
+*.key
+*secret*
+*.local.*
+backups/
+exports/
+private/
+.vscode/
+.DS_Store
+Thumbs.db
