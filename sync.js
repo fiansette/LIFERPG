@@ -13,8 +13,8 @@ function scheduleSync(){
   clearTimeout(syncDelay);syncDelay=setTimeout(()=>synchronize(),1200);
 }
 function sharedData(s){
-  const {journal,energyDays,energy,showNotes,timer,...data}=s;
-  return data;
+  const {journal,energyDays,energy,showNotes,timer,music,...data}=s;
+  return {...data,log:data.log.filter(l=>!l.academy)};
 }
 async function digest(s){
   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(s)));
@@ -74,7 +74,7 @@ async function synchronize(choice=''){
     }
     let finalHash=hash;
     if(changed&&choice!=='local'){
-      const incoming=migrate({...remote.payload,journal:state.journal,energyDays:state.energyDays,timer:state.timer});
+      const incoming=migrate({...remote.payload,music:state.music,log:[...remote.payload.log.filter(l=>!l.academy),...state.log.filter(l=>l.academy)],journal:state.journal,energyDays:state.energyDays,timer:state.timer});
       if(!replaceData(incoming,false))throw Error();
       finalHash=await digest(sharedData(incoming));
     }else if(hash!==previous?.hash||!remote||choice==='local'){

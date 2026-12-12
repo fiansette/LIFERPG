@@ -16,3 +16,8 @@
 - Publication HTTPS, installation et relance hors ligne sur iPhone physique, clavier et changements de version en situation réelle.
 - Projet Supabase réel, vérification RLS avec deux comptes, double appareil, expiration et reconnexion. Prévoir un renouvellement de session sûr et un consentement distinct si le journal doit un jour quitter l’appareil.
 - Automatiser les tests de régression dans un environnement isolé. Ne jamais tester avec les clés de stockage personnelles.
+
+## Music Academy · v2.2
+- music-content.js contient le catalogue v1 de 64 ateliers à identifiants fixes. music-academy.js gère les six parcours, la progression, les notes et adaptations, le radar, les productions, les contenus et la reprise. Ne pas changer les identifiants existants.
+- state.music et validations academy exclues des envois et préservées à la réception distante. Export complet pour la sauvegarde. Aucun service ajouté.
+- Chrome isolé à 390 px, 64 fiches ouvertes, diagnostic, reprise, XP, répétition, annulation, journal, productions, migration V1, routine et lecture des deux scripts hors connexion. À vérifier sur iPhone physique et dans la pratique musicale. Pas de mesure audio ni de collecte automatique des statistiques.

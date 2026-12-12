@@ -23,7 +23,7 @@ function portrait(){
 }
 const navTo=(id,t)=>btn('nav',t,id);
 function shortcuts(){
-  return '<div class="actions shortcuts">'+navTo('goals','Objectifs')+navTo('quests','Quêtes')+navTo('flat','Appartement')+navTo('vision','Ma vision')+navTo('report','Bilan')+navTo('settings','Paramètres')+'</div>';
+  return '<div class="actions shortcuts">'+navTo('academy','Music Academy')+navTo('goals','Objectifs')+navTo('quests','Quêtes')+navTo('flat','Appartement')+navTo('vision','Ma vision')+navTo('report','Bilan')+navTo('settings','Paramètres')+'</div>';
 }
 function visionPage(){
   const v=state.vision||{};
@@ -90,7 +90,7 @@ function apartment(){
 function optionsPage(){
   return shortcuts()+settings()+head('Personnalisation')+'<div class="actions">'+btn('style','Apparence et XP')+btn('avatar','Avatar et titre')+btn('priorities','Priorités du jour')+navTo('quests','Routines')+btn('domain','+ Domaine')+'</div>'+
     domains.map(([id,t,c,hidden])=>'<div class="between flow">'+pill(id)+'<div class="actions">'+(hidden?'Archivé':'')+(id===domains[0][0]?'':btn('up','Monter',id))+btn('domain','Modifier',id)+'</div></div>').join('')+
-    head('Sauvegardes')+'<div class="actions">'+btn('export','Export complet')+btn('light','Sans journal ni énergie')+btn('import','Importer JSON')+btn('restore','Restaurer la copie locale')+btn('old','Restaurer la V1')+btn('cloudCopy','Copie avant envoi')+btn('reset','Réinitialiser','','danger')+'</div>'+
+    head('Sauvegardes')+'<div class="actions">'+btn('export','Export complet')+btn('light','Sans journal, énergie ni académie')+btn('import','Importer JSON')+btn('restore','Restaurer la copie locale')+btn('old','Restaurer la V1')+btn('cloudCopy','Copie avant envoi')+btn('reset','Réinitialiser','','danger')+'</div>'+
     head('Synchronisation')+'<div class="card stack"><p id="syncLabel">'+esc(cloudStatus)+'</p><p class="subtle">Journal et énergie du jour restent locaux. Les autres données, y compris les textes libres et bilans, seront partagées avec ton projet si tu actives la synchronisation.</p><div class="actions">'+
     (session?btn('sync','Synchroniser')+btn('logout','Déconnexion'):btn('login','Configurer Supabase'))+
     (conflict?btn('remote','Garder la version distante')+btn('local','Garder cet appareil')+btn('inspect','Exporter la version distante'):'')+'</div></div>'+

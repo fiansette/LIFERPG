@@ -13,6 +13,7 @@ function migrate(s){
   try{
     domains=s.domains;
     validate(s);
+    academy.validateData(s);
     for(const k of ['sessions','journal','gifts'])s[k]??=[];
     s.energyDays??={};
     if(s.version===1&&s.energy)s.energyDays[day()]=s.energy;
@@ -67,13 +68,13 @@ function loadLocal(){
   }
   domains=state.domains;
 }
-function save(){
+function save(localOnly=false){
   try{
     if(raw===undefined||localStorage.getItem(KEY)!==raw)throw Error();
     const next=JSON.stringify(migrate(state));
     localStorage.setItem(KEY,next);
     raw=next;storageError='';
-    scheduleSync();
+    if(!localOnly)scheduleSync();
     return true;
   }catch{
     storageError='Non enregistré. Stockage indisponible, données invalides ou autre onglet modifié. Exporte ta session avant de fermer.';
